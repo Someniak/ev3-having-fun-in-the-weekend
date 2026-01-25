@@ -44,8 +44,15 @@ function Dashboard({ isConnected, lastMessage, messages, sendCommand }) {
         sendCommand('enable_mock')
     }
 
+    const handleMotorRun = (port, speed) => {
+        sendCommand('motor_run', { port, speed })
+    }
 
+    const handleMotorStop = (port) => {
+        sendCommand('motor_stop', { port })
+    }
 
+    // Helper to switch modes
     return (
         <div className="container">
             <div className="page-header">
@@ -146,6 +153,33 @@ function Dashboard({ isConnected, lastMessage, messages, sendCommand }) {
                                     </div>
                                     <div className="motor-speed">
                                         Speed: {status?.speed || 0}
+                                    </div>
+                                    <div className="motor-controls">
+                                        <button
+                                            className="btn-control btn-fwd"
+                                            title="Run Forward"
+                                            onMouseDown={() => handleMotorRun(port, 50)}
+                                            onMouseUp={() => handleMotorStop(port)}
+                                            onMouseLeave={() => handleMotorStop(port)}
+                                        >
+                                            ⬆️
+                                        </button>
+                                        <button
+                                            className="btn-control btn-stop"
+                                            title="Stop"
+                                            onClick={() => handleMotorStop(port)}
+                                        >
+                                            ⏹️
+                                        </button>
+                                        <button
+                                            className="btn-control btn-rev"
+                                            title="Run Backward"
+                                            onMouseDown={() => handleMotorRun(port, -50)}
+                                            onMouseUp={() => handleMotorStop(port)}
+                                            onMouseLeave={() => handleMotorStop(port)}
+                                        >
+                                            ⬇️
+                                        </button>
                                     </div>
                                 </div>
                             )

@@ -93,6 +93,17 @@ async def _handle_command(websocket: WebSocket, command: CommandPayload) -> None
             {"connected": True, "port": "mock", "mock": True},
         )
 
+    elif action == "motor_run":
+        port = command.params.get("port")
+        speed = command.params.get("speed", 50)
+        if port:
+            await serial_manager.run_motor(port, speed)
+
+    elif action == "motor_stop":
+        port = command.params.get("port")
+        if port:
+            await serial_manager.stop_motor(port)
+
     else:
         await ws_manager.send_to(
             websocket,

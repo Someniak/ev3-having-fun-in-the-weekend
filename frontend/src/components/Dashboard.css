@@ -211,6 +211,47 @@
     color: var(--color-text-muted);
 }
 
+.motor-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xs);
+    margin-top: var(--space-md);
+}
+
+.btn-control {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: var(--color-bg-secondary);
+}
+
+.btn-control:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-control:active {
+    transform: translateY(0);
+}
+
+.btn-fwd:hover,
+.btn-rev:hover {
+    background: var(--color-accent-blue);
+    color: white;
+}
+
+.btn-stop:hover {
+    background: var(--color-error);
+    color: white;
+}
+
 /* Activity Log */
 .activity-card {
     grid-column: span 2;
