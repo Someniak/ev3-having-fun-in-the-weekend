@@ -1,0 +1,254 @@
+/* Loading State */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+}
+
+/* Brick Visual */
+.brick-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--space-2xl);
+    padding: var(--space-xl);
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+}
+
+.brick {
+    width: 280px;
+    background: linear-gradient(145deg, #2a2a3a, #1a1a26);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-lg);
+    border: 2px solid #3a3a4a;
+}
+
+.brick-header {
+    text-align: center;
+    margin-bottom: var(--space-sm);
+}
+
+.brick-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-muted);
+}
+
+.brick-screen {
+    background: #1a472a;
+    border-radius: var(--radius-sm);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-md);
+    border: 2px solid #0a230a;
+}
+
+.screen-text {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: #4ade80;
+    text-align: center;
+}
+
+.brick-buttons {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+.brick-button {
+    width: 24px;
+    height: 24px;
+    background: #3a3a4a;
+    border-radius: var(--radius-sm);
+}
+
+.brick-button.main {
+    width: 40px;
+    background: var(--color-accent-orange);
+}
+
+.port-labels {
+    display: flex;
+    gap: var(--space-xl);
+    margin-top: var(--space-md);
+}
+
+.port-label {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 2px solid var(--color-border);
+}
+
+.motor-labels .port-label {
+    border-color: var(--color-accent-yellow);
+    color: var(--color-accent-yellow);
+}
+
+.sensor-labels .port-label {
+    border-color: var(--color-accent-blue);
+    color: var(--color-accent-blue);
+}
+
+/* Config Section */
+.config-section {
+    margin-bottom: var(--space-2xl);
+}
+
+.section-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-lg);
+}
+
+/* Port Grid */
+.port-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-lg);
+}
+
+@media (max-width: 1200px) {
+    .port-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .port-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Port Card */
+.port-card {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    transition: all var(--transition-normal);
+}
+
+.port-card:hover {
+    border-color: var(--color-border-focus);
+}
+
+.port-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.port-id {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-accent-yellow);
+}
+
+/* Toggle Switch */
+.toggle {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+
+.toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-bg-tertiary);
+    border-radius: 24px;
+    transition: var(--transition-fast);
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: var(--transition-fast);
+}
+
+.toggle input:checked+.toggle-slider {
+    background: var(--color-success);
+}
+
+.toggle input:checked+.toggle-slider:before {
+    transform: translateX(24px);
+}
+
+/* Type Buttons */
+.type-buttons {
+    display: flex;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.type-buttons.sensor-types {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.type-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: var(--space-sm);
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-align: center;
+    transition: all var(--transition-fast);
+}
+
+.type-btn:hover {
+    border-color: var(--color-border-focus);
+}
+
+.type-btn.active {
+    border-color: var(--color-accent-yellow);
+    background: rgba(247, 208, 70, 0.1);
+}
+
+.type-icon {
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: var(--space-xs);
+}
+
+.type-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}

@@ -1,0 +1,221 @@
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+}
+
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Connection Card */
+.connection-card {
+    grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+    .connection-card {
+        grid-column: span 1;
+    }
+}
+
+.connection-controls {
+    display: flex;
+    gap: var(--space-lg);
+    align-items: flex-end;
+}
+
+.connection-controls .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.button-group {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.status-badge {
+    padding: var(--space-xs) var(--space-md);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: var(--radius-xl);
+    background: rgba(230, 57, 70, 0.2);
+    color: var(--color-error);
+}
+
+.status-badge.connected {
+    background: rgba(46, 196, 182, 0.2);
+    color: var(--color-success);
+}
+
+/* Sensor Grid */
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+}
+
+@media (max-width: 768px) {
+    .sensor-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.sensor-item {
+    text-align: center;
+    padding: var(--space-lg);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-normal);
+}
+
+.sensor-item:hover {
+    border-color: var(--color-accent-blue);
+    box-shadow: 0 0 20px rgba(76, 201, 240, 0.1);
+}
+
+.sensor-port {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-sm);
+}
+
+.sensor-value {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--color-accent-blue);
+    margin-bottom: var(--space-xs);
+}
+
+.sensor-type {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Motor Grid */
+.motor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+}
+
+@media (max-width: 768px) {
+    .motor-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.motor-item {
+    text-align: center;
+    padding: var(--space-lg);
+    background: var(--color-bg-tertiary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.motor-port {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-sm);
+}
+
+.motor-indicator {
+    font-size: 2rem;
+    margin-bottom: var(--space-sm);
+    opacity: 0.5;
+}
+
+.motor-indicator.running {
+    opacity: 1;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.motor-speed {
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    color: var(--color-text-muted);
+}
+
+/* Activity Log */
+.activity-card {
+    grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+    .activity-card {
+        grid-column: span 1;
+    }
+}
+
+.activity-log {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-xs);
+    background: var(--color-bg-tertiary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.log-type {
+    font-weight: 600;
+    min-width: 120px;
+    color: var(--color-text-secondary);
+}
+
+.log-entry.log-sensor_update .log-type {
+    color: var(--color-accent-blue);
+}
+
+.log-entry.log-motor_status .log-type {
+    color: var(--color-accent-green);
+}
+
+.log-entry.log-error .log-type {
+    color: var(--color-error);
+}
+
+.log-entry.log-execution_output .log-type {
+    color: var(--color-accent-yellow);
+}
+
+.log-content {
+    color: var(--color-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.log-empty {
+    text-align: center;
+    padding: var(--space-xl);
+    color: var(--color-text-muted);
+}
