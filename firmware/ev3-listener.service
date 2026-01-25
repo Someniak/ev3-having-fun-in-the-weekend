@@ -1,0 +1,14 @@
+[Unit]
+Description=EV3 TCP Listener Service
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/robot/ev3_listener.py
+WorkingDirectory=/home/robot
+StandardOutput=inherit
+StandardError=inherit
+Restart=always
+User=robot
+
+[Install]
+WantedBy=multi-user.target
