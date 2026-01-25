@@ -1,0 +1,70 @@
+{
+  "ports": [
+    {
+      "port": "A",
+      "type": "motor",
+      "sensor_type": null,
+      "motor_type": "large",
+      "name": "Motor A",
+      "enabled": true
+    },
+    {
+      "port": "B",
+      "type": "motor",
+      "sensor_type": null,
+      "motor_type": "large",
+      "name": "Motor B",
+      "enabled": true
+    },
+    {
+      "port": "C",
+      "type": "motor",
+      "sensor_type": null,
+      "motor_type": "medium",
+      "name": "Motor C",
+      "enabled": true
+    },
+    {
+      "port": "D",
+      "type": "motor",
+      "sensor_type": null,
+      "motor_type": "medium",
+      "name": "Motor D",
+      "enabled": true
+    },
+    {
+      "port": "1",
+      "type": "sensor",
+      "sensor_type": "touch",
+      "motor_type": null,
+      "name": "Sensor 1",
+      "enabled": true
+    },
+    {
+      "port": "2",
+      "type": "sensor",
+      "sensor_type": "color",
+      "motor_type": null,
+      "name": "Sensor 2",
+      "enabled": true
+    },
+    {
+      "port": "3",
+      "type": "sensor",
+      "sensor_type": "ultrasonic",
+      "motor_type": null,
+      "name": "Sensor 3",
+      "enabled": true
+    },
+    {
+      "port": "4",
+      "type": "sensor",
+      "sensor_type": "gyro",
+      "motor_type": null,
+      "name": "Sensor 4",
+      "enabled": true
+    }
+  ],
+  "name": "Default Configuration",
+  "description": ""
+}

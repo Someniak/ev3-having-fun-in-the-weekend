@@ -7,14 +7,17 @@ function Dashboard({ isConnected, lastMessage, messages, sendCommand }) {
     const [serialConnected, setSerialConnected] = useState(false)
     const [sensorReadings, setSensorReadings] = useState({})
     const [motorStatus, setMotorStatus] = useState({})
+    const [connectionMode, setConnectionMode] = useState('serial') // 'serial' or 'network'
 
     // Fetch available serial ports
     useEffect(() => {
-        fetch('/api/serial/ports')
-            .then(res => res.json())
-            .then(ports => setSerialPorts(ports))
-            .catch(err => console.error('Failed to fetch ports:', err))
-    }, [])
+        if (connectionMode === 'serial') {
+            fetch('/api/serial/ports')
+                .then(res => res.json())
+                .then(ports => setSerialPorts(ports))
+                .catch(err => console.error('Failed to fetch ports:', err))
+        }
+    }, [connectionMode])
 
     // Process WebSocket messages
     useEffect(() => {
@@ -53,6 +56,16 @@ function Dashboard({ isConnected, lastMessage, messages, sendCommand }) {
         sendCommand('enable_mock')
     }
 
+    // Helper to switch modes
+    const switchMode = (mode) => {
+        setConnectionMode(mode)
+        if (mode === 'network') {
+            setSelectedPort('192.168.2.3')
+        } else {
+            setSelectedPort('')
+        }
+    }
+
     return (
         <div className="container">
             <div className="page-header">
@@ -64,7 +77,7 @@ function Dashboard({ isConnected, lastMessage, messages, sendCommand }) {
                 {/* Connection Card */}
                 <div className="card connection-card">
                     <div className="card-header">
-                        <h3 className="card-title">🔌 Serial Connection</h3>
+                        <h3 className="card-title">🔌 Connection</h3>
                         <span className={`status-badge ${serialConnected ? 'connected' : ''}`}>
                             {serialConnected ? 'Connected' : 'Disconnected'}
                         </span>
@@ -72,20 +85,46 @@ function Dashboard({ isConnected, lastMessage, messages, sendCommand }) {
 
                     <div className="connection-controls">
                         <div className="form-group">
-                            <label className="form-label">Serial Port</label>
-                            <select
-                                className="select"
-                                value={selectedPort}
-                                onChange={e => setSelectedPort(e.target.value)}
-                                disabled={serialConnected}
-                            >
-                                <option value="">Select a port...</option>
-                                {serialPorts.map(port => (
-                                    <option key={port.device} value={port.device}>
-                                        {port.device} - {port.description}
-                                    </option>
-                                ))}
-                            </select>
+                            <label className="form-label">Connection Type</label>
+                            <div className="connection-tabs">
+                                <button
+                                    className={`tab-btn ${connectionMode === 'serial' ? 'active' : ''}`}
+                                    onClick={() => switchMode('serial')}
+                                >
+                                    Serial Port
+                                </button>
+                                <button
+                                    className={`tab-btn ${connectionMode === 'network' ? 'active' : ''}`}
+                                    onClick={() => switchMode('network')}
+                                >
+                                    Network (IP)
+                                </button>
+                            </div>
+
+                            {connectionMode === 'network' ? (
+                                <input
+                                    type="text"
+                                    className="input-text"
+                                    placeholder="Enter EV3 IP (e.g. 192.168.2.3)"
+                                    value={selectedPort}
+                                    onChange={e => setSelectedPort(e.target.value)}
+                                    disabled={serialConnected}
+                                />
+                            ) : (
+                                <select
+                                    className="select"
+                                    value={selectedPort}
+                                    onChange={e => setSelectedPort(e.target.value)}
+                                    disabled={serialConnected}
+                                >
+                                    <option value="">Select a port...</option>
+                                    {serialPorts.map(port => (
+                                        <option key={port.device} value={port.device}>
+                                            {port.device} - {port.description}
+                                        </option>
+                                    ))}
+                                </select>
+                            )}
                         </div>
 
                         <div className="button-group">

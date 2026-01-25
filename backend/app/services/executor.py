@@ -29,14 +29,12 @@ class MindstormsAPI:
 
     async def motor_run(self, port: str, speed: int = 50) -> None:
         """Run a motor at the specified speed."""
-        command = f"MOTOR:{port.upper()}:RUN:{speed}\n".encode()
-        await serial_manager.send_command(command)
+        await serial_manager.run_motor(port, speed)
         self._output(f"Motor {port} running at speed {speed}")
 
     async def motor_stop(self, port: str) -> None:
         """Stop a motor."""
-        command = f"MOTOR:{port.upper()}:STOP\n".encode()
-        await serial_manager.send_command(command)
+        await serial_manager.stop_motor(port)
         self._output(f"Motor {port} stopped")
 
     async def read_sensor(self, port: str) -> float:
