@@ -65,16 +65,19 @@ class CodeExecutor:
         """Build restricted globals for code execution."""
         api = MindstormsAPI(output_callback)
 
-        def _print_factory():
-            """Factory for RestrictedPython's _print_ function."""
-            def _print_(*args, **kwargs):
+        class PrintCollector:
+            """Collects print output and sends it to the callback."""
+            def _call_print(self, *args, **kwargs):
                 message = " ".join(str(arg) for arg in args)
                 output_callback(message)
-            return _print_
+
+        def _print_factory():
+            """Factory for RestrictedPython's _print_ function."""
+            return PrintCollector()
 
         safe_globals = {
             "__builtins__": safe_builtins,
-            "_print_": _print_factory(),  # RestrictedPython transforms print() to _print_()
+            "_print_": _print_factory,
             "print": api.print,
             "sleep": api.sleep,
             "motor_run": api.motor_run,
