@@ -7,11 +7,6 @@ from app.services.serial_manager import serial_manager
 router = APIRouter()
 
 
-@router.get("/ports")
-async def list_serial_ports() -> list[dict[str, str]]:
-    """List available serial ports on the system."""
-    return serial_manager.list_ports()
-
 
 @router.post("/connect")
 async def connect_serial(port: str) -> dict[str, bool | str]:

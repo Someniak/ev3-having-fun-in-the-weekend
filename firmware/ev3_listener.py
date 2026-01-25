@@ -10,11 +10,7 @@ import time
 import socket
 import threading
 import logging
-import sys
-import time
-import socket
-import threading
-import logging
+
 
 try:
     from ev3dev2.motor import LargeMotor, MediumMotor, OUTPUT_A, OUTPUT_B, OUTPUT_C, OUTPUT_D
@@ -68,6 +64,52 @@ def get_motor(port_str):
         logger.error("No motor found on port " + port_str)
         return None
 
+def sensor_loop(conn):
+    """Background loop to read sensors and update client."""
+    # We'll just define the ports we care about
+    ports = ['in1', 'in2', 'in3', 'in4']
+    
+    # Cache objects to avoid re-init overhead
+    sensor_objs = {}
+    
+    while True:
+        try:
+            for p_name in ports:
+                try:
+                    from ev3dev2.sensor import Sensor
+                    
+                    s = sensor_objs.get(p_name)
+                    if s is None:
+                        try:
+                            s = Sensor(p_name)
+                            sensor_objs[p_name] = s
+                        except Exception:
+                            continue
+                    
+                    # Read value (mode 0 is default)
+                    val = s.value(0)
+                    driver = s.driver_name
+                    
+                    # Format: SENSOR:PORT(1-4):TYPE:VALUE
+                    port_num = p_name.replace("in", "")
+                    
+                    msg = "SENSOR:" + port_num + ":" + str(driver) + ":" + str(val) + "\n"
+                    try:
+                        conn.sendall(msg.encode())
+                    except Exception:
+                        break # Socket likely closed
+                        
+                except Exception:
+                    # Sensor might have been unplugged
+                    if p_name in sensor_objs:
+                        del sensor_objs[p_name]
+                        
+            time.sleep(0.5) # 2Hz update rate
+            
+        except Exception as e:
+            logger.error("Sensor loop error: " + str(e))
+            break
+
 def handle_command(line, conn):
     """Handle a single command line."""
     parts = line.strip().split(":")
@@ -113,6 +155,12 @@ def handle_command(line, conn):
 def client_handler(conn, addr):
     """Handle connected client."""
     logger.info("Accepted connection from " + str(addr))
+    
+    # Start sensor thread for this connection
+    t = threading.Thread(target=sensor_loop, args=(conn,))
+    t.daemon = True
+    t.start()
+
     try:
         conn.sendall(b"STATUS:CONNECTED\n")
         
